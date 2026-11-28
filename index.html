@@ -1585,8 +1585,13 @@ button.work-tile:focus-visible{ outline:2px solid var(--green-400); outline-offs
         </div>
         <figure class="studio-portrait bracket-frame">
           <i></i><i></i><i></i><i></i>
-          <img src="assets/director.jpg" width="1080" height="1350" loading="lazy" decoding="async"
-               alt="Nicolas Rufiange on set, backlit by a practical, checking a light meter.">
+          <!-- ?v= because /assets/* ships Cache-Control: immutable for a year, so
+               replacing the file in place would leave earlier visitors on the old
+               portrait. Bump it whenever this photo is re-cut. Encoded 4:4:4:
+               the out-of-focus city lights are saturated colour against near
+               black, and subsampled chroma smears their edges. -->
+          <img src="assets/director.jpg?v=2" width="1150" height="1437" loading="lazy" decoding="async"
+               alt="Nicolas Rufiange on location at night, beside a camera on a gimbal, city lights thrown out of focus behind him.">
           <figcaption class="studio-portrait-caption">
             <span class="studio-portrait-name">Nicolas Rufiange</span>
             <span class="studio-portrait-role">Creative Director</span>

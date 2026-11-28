@@ -701,6 +701,41 @@ h1,h2,.section-title{
     radial-gradient(circle at 50% calc(50% - var(--lens-rise, 0px)), #eafff4 0%, var(--green-100) 20%, var(--green-300) 48%, var(--green-500) 70%, var(--green-900) 100%);
 }
 
+/* As-featured-in band. Built so the publication's wordmark can be either a
+   supplied logo file or the name set in type: .featured-logo img is styled if
+   an <img> is dropped in, and .featured-name carries the typographic fallback,
+   so swapping one for the other needs no other change. */
+.featured-section{
+  padding-block:var(--sp-4); border-block:1px solid var(--line);
+}
+.featured-grid{
+  display:grid; grid-template-columns:auto 1fr; gap:var(--sp-4);
+  align-items:center;
+}
+@media (max-width:760px){
+  .featured-grid{ grid-template-columns:1fr; gap:1.5rem; }
+}
+.featured-logo{
+  display:inline-flex; align-items:center; text-decoration:none;
+  opacity:.78; transition:opacity .4s var(--ease-out);
+}
+.featured-logo:hover, .featured-logo:focus-visible{ opacity:1; }
+.featured-logo img{
+  width:auto; height:clamp(2.25rem,5vw,3.25rem); display:block;
+}
+/* Typographic stand-in for the wordmark, in the site's own display face. It is
+   deliberately NOT an impression of the publication's logo - just their name,
+   set the way the rest of the site sets a name. */
+.featured-name{
+  font-family:var(--font-display);
+  font-size:clamp(1.35rem,3.2vw,1.9rem);
+  line-height:1.1; color:var(--chrome-300); white-space:nowrap;
+}
+.featured-name em{ font-style:italic; color:var(--green-300); }
+.featured-copy p{ color:var(--chrome-500); margin:0; max-width:46ch; }
+.featured-copy p + p{ margin-top:.75rem; }
+.featured-copy a{ color:var(--green-300); }
+
 /* signature viewfinder frame — draws itself in as the hero enters */
 .hero-frame-draw{
   position:absolute; inset:clamp(1rem,4vw,3rem); z-index:2; pointer-events:none;
@@ -1073,7 +1108,12 @@ button.work-tile:focus-visible{ outline:2px solid var(--green-400); outline-offs
 .studio-copy p + p{ margin-top:1rem; }
 .studio-copy p{ color:var(--chrome-500); }
 .studio-portrait{
-  aspect-ratio:4/5; position:relative; margin:0; border:1px solid var(--line);
+  /* 5:4, not the 4:5 this started as. The portrait has to show Nicolas AND the
+     camera rig beside him, and those two sit ~2150px apart in a frame only
+     1717px tall - a 4:5 crop of it can be 1372px wide at the very most, so the
+     upright shape physically could not hold both and cut his head off at the
+     edge whatever the offset. The subject pair is landscape, so the frame is. */
+  aspect-ratio:5/4; position:relative; margin:0; border:1px solid var(--line);
   background:linear-gradient(200deg,var(--ink-raised-2),rgba(11,11,12,.92));
 }
 .studio-portrait img{ width:100%; height:100%; object-fit:cover; }
@@ -1590,13 +1630,36 @@ button.work-tile:focus-visible{ outline:2px solid var(--green-400); outline-offs
                portrait. Bump it whenever this photo is re-cut. Encoded 4:4:4:
                the out-of-focus city lights are saturated colour against near
                black, and subsampled chroma smears their edges. -->
-          <img src="assets/director.jpg?v=2" width="1150" height="1437" loading="lazy" decoding="async"
-               alt="Nicolas Rufiange on location at night, beside a camera on a gimbal, city lights thrown out of focus behind him.">
+          <img src="assets/director.jpg?v=3" width="1400" height="1120" loading="lazy" decoding="async"
+               alt="Nicolas Rufiange on location at night behind a cinema camera on a Ronin gimbal, city lights thrown out of focus behind him.">
           <figcaption class="studio-portrait-caption">
             <span class="studio-portrait-name">Nicolas Rufiange</span>
             <span class="studio-portrait-role">Creative Director</span>
           </figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="featured-section" id="featured" data-reveal aria-labelledby="featured-title">
+    <div class="wrap">
+      <p class="eyebrow" id="featured-title">As Featured In</p>
+      <div class="featured-grid" style="margin-top:1.5rem;">
+        <!-- The publication's own wordmark belongs here. Until the logo file is
+             supplied, their name is set in the site's display face: a plain
+             text link, deliberately not an imitation of their mark. To swap it,
+             replace the <span> with:
+               <img src="assets/featured-ihw.png" width="W" height="H"
+                    alt="I'm Here With Magazine" loading="lazy" decoding="async">
+             and nothing else needs to change. -->
+        <a class="featured-logo" href="https://www.imherewithmagazine.com"
+           target="_blank" rel="noopener noreferrer">
+          <span class="featured-name">I'm Here With <em>Magazine</em></span>
+        </a>
+        <div class="featured-copy">
+          <p>Nicolas Rufiange's director profile runs in <a href="https://www.imherewithmagazine.com" target="_blank" rel="noopener noreferrer">I'm Here With Magazine</a>, alongside the films behind it.</p>
+          <p>We can put client projects forward for a feature as well, so the work we make together has a route to their readers and not only to your own channels.</p>
+        </div>
       </div>
     </div>
   </section>
